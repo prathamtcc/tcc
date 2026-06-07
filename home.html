@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The CloudOps Collective — Where serious cloud operators sharpen their edge</title>
+<meta name="description" content="A global B2B community for cloud operations professionals — MSPs, IT leaders, and FinOps/SecOps/CloudOps practitioners. Powered by Optimizer365." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E1A; --bg-2:#1A1F2E; --light:#FFFFFF; --light-2:#F7F8FA;
+    --mint:#00D9A3; --orange:#FF6B47;
+    --t-white:#FFFFFF; --t-soft:#B4BAC9; --t-muted:#8089A0;
+    --ink:#0A0E1A; --ink-gray:#3A4255; --ink-muted:#6B7388;
+    --hair:rgba(255,255,255,.09);
+    --hair-strong:rgba(255,255,255,.16);
+    --maxw:1180px;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --sans:'DM Sans',-apple-system,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg); color:var(--t-soft); font-family:var(--sans);
+    line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  /* ambient background: engineering grid + glows */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(900px 600px at 78% -8%, rgba(0,217,163,.07), transparent 60%),
+      radial-gradient(700px 520px at 8% 8%, rgba(255,107,71,.035), transparent 55%),
+      linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+    background-size:auto,auto,52px 52px,52px 52px;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  section{position:relative;z-index:1}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{color:var(--t-white);line-height:1.08;letter-spacing:-.02em;font-weight:500}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--mint);display:inline-flex;align-items:center;gap:10px;font-weight:500;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--mint);opacity:.6}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:500;
+    font-size:15px;padding:13px 22px;border-radius:10px;cursor:pointer;border:1px solid transparent;
+    transition:transform .18s ease, box-shadow .25s ease, background .2s ease, border-color .2s; white-space:nowrap;
+  }
+  .btn-mint{background:var(--mint);color:#04221A;box-shadow:0 0 0 0 rgba(0,217,163,.5)}
+  .btn-mint:hover{transform:translateY(-2px);box-shadow:0 10px 34px -8px rgba(0,217,163,.55)}
+  .btn-ghost{background:transparent;color:var(--t-white);border-color:var(--hair-strong)}
+  .btn-ghost:hover{border-color:var(--mint);color:var(--mint);transform:translateY(-2px)}
+  .btn-sm{padding:10px 16px;font-size:14px}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+    background:rgba(10,14,26,.72);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+  header.scrolled{border-bottom:1px solid var(--hair);background:rgba(10,14,26,.86)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:600;color:var(--t-white);font-size:16.5px;letter-spacing:-.01em}
+  .brand .mark{width:34px;height:34px;flex:none}
+  .navlinks{display:flex;align-items:center;gap:30px}
+  .navlinks a{font-size:14.5px;color:var(--t-soft);transition:color .2s;position:relative}
+  .navlinks a:hover{color:var(--t-white)}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--mint);transition:width .25s}
+  .navlinks a:hover::after{width:100%}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .menu-btn{display:none;background:none;border:1px solid var(--hair-strong);border-radius:8px;padding:8px 10px;cursor:pointer}
+  .menu-btn span{display:block;width:18px;height:2px;background:var(--t-white);margin:3px 0;border-radius:2px}
+
+  /* hero */
+  .hero{padding:104px 0 92px;position:relative}
+  .hero .eyebrow{margin-bottom:26px}
+  .hero h1{font-size:clamp(40px,6.4vw,78px);font-weight:400;letter-spacing:-.035em;max-width:14ch}
+  .hero h1 .accent{color:var(--mint)}
+  .hero p.sub{margin:26px 0 38px;font-size:clamp(16px,1.6vw,19px);color:var(--t-soft);max-width:54ch}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-meta{margin-top:46px;display:flex;gap:30px;flex-wrap:wrap;font-family:var(--mono);font-size:12.5px;color:var(--t-muted);letter-spacing:.04em}
+  .hero-meta b{color:var(--t-soft);font-weight:500}
+
+  /* trust bar */
+  .trust{border-block:1px solid var(--hair);padding:30px 0;background:rgba(255,255,255,.012)}
+  .trust .row{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .trust .label{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--t-muted)}
+  .logorow{display:flex;gap:40px;align-items:center;flex-wrap:wrap;opacity:.6}
+  .logo-ph{width:96px;height:22px;border-radius:5px;background:linear-gradient(90deg,rgba(255,255,255,.13),rgba(255,255,255,.05))}
+  .powered{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--t-soft)}
+  .o365{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--t-white)}
+  .o365 .dot{width:15px;height:15px;border-radius:4px;background:linear-gradient(135deg,#22D3EE,#A855F7)}
+
+  /* generic section header */
+  .sec{padding:96px 0}
+  .sec-head{max-width:62ch;margin-bottom:52px}
+  .sec-head h2{font-size:clamp(28px,3.6vw,44px);font-weight:400;margin-top:18px}
+  .sec-head p{margin-top:16px;color:var(--t-muted);font-size:16.5px}
+
+  /* pillars */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .pillar{border:1px solid var(--hair);border-radius:16px;padding:34px 30px;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);transition:border-color .3s,transform .3s}
+  .pillar:hover{border-color:var(--hair-strong);transform:translateY(-4px)}
+  .pillar .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--hair-strong);color:var(--mint);margin-bottom:22px}
+  .pillar h3{font-size:21px;font-weight:500;margin-bottom:10px}
+  .pillar p{font-size:15px;color:var(--t-muted)}
+  .pillar .tag{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--t-muted);display:block;margin-bottom:14px}
+
+  /* assessment feature */
+  .assess{background:
+      radial-gradient(640px 320px at 88% 16%, rgba(0,217,163,.07), transparent 62%),
+      var(--bg-2);
+    border:1px solid var(--hair);border-radius:24px;padding:56px;overflow:hidden;position:relative}
+  .assess .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .assess h2{font-size:clamp(28px,3.4vw,42px);font-weight:400}
+  .assess p.lead{margin:18px 0 26px;color:var(--t-soft);font-size:17px;max-width:46ch}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+  .chip{font-family:var(--mono);font-size:12px;letter-spacing:.05em;padding:7px 13px;border:1px solid var(--hair-strong);border-radius:999px;color:var(--t-soft)}
+  .chip b{color:var(--mint);font-weight:500}
+  .o365-note{margin-top:24px;font-size:13.5px;color:var(--t-muted);border-left:2px solid var(--mint);padding-left:14px;max-width:44ch}
+  .capture{background:rgba(10,14,26,.55);border:1px solid var(--hair-strong);border-radius:16px;padding:30px}
+  .capture .soon{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:14px;display:inline-block}
+  .capture h3{font-size:20px;font-weight:500;margin-bottom:8px}
+  .capture p{font-size:14px;color:var(--t-muted);margin-bottom:20px}
+  .field{display:flex;gap:10px;flex-wrap:wrap}
+  input[type=email]{flex:1;min-width:0;background:rgba(255,255,255,.04);border:1px solid var(--hair-strong);border-radius:10px;padding:13px 15px;color:var(--t-white);font-family:var(--sans);font-size:15px;outline:none;transition:border-color .2s}
+  input[type=email]:focus{border-color:var(--mint)}
+  input[type=email]::placeholder{color:var(--t-muted)}
+  .form-note{font-size:12px;color:var(--t-muted);margin-top:12px}
+  .success{color:var(--mint);font-size:14.5px;font-weight:500;display:none;align-items:center;gap:8px;margin-top:4px}
+
+  /* content cards */
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.015);transition:border-color .3s,transform .3s;display:flex;flex-direction:column}
+  .card:hover{border-color:var(--hair-strong);transform:translateY(-4px)}
+  .card .thumb{height:158px;background:linear-gradient(135deg,rgba(0,217,163,.16),rgba(26,31,46,.6));position:relative}
+  .card .thumb::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:24px 24px;opacity:.5}
+  .card .body{padding:22px;flex:1;display:flex;flex-direction:column}
+  .card .meta{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--t-muted);margin-bottom:14px}
+  .card .meta .cat{color:var(--mint)}
+  .card h3{font-size:18px;font-weight:500;line-height:1.3}
+  .card .read{margin-top:auto;padding-top:18px;font-size:13.5px;color:var(--t-soft);display:inline-flex;align-items:center;gap:7px}
+
+  /* membership — single, minimal, no tiers */
+  .join{display:grid;grid-template-columns:1fr .82fr;gap:56px;align-items:center;
+    border:1px solid var(--hair);border-radius:24px;padding:56px;
+    background:linear-gradient(180deg,rgba(255,255,255,.02),transparent)}
+  .join h2{font-size:clamp(28px,3.4vw,44px);font-weight:400;margin-top:16px;max-width:14ch}
+  .join .join-sub{margin-top:18px;color:var(--t-muted);font-size:16.5px;max-width:46ch}
+  .join .o365-line{margin-top:20px;font-size:13.5px;color:var(--t-muted);border-left:2px solid rgba(0,217,163,.5);padding-left:14px;max-width:44ch}
+  .join-card{border:1px solid var(--hair-strong);border-radius:20px;padding:38px 36px;
+    background:rgba(10,14,26,.5);position:relative;overflow:hidden}
+  .join-card::after{content:"";position:absolute;top:-40%;right:-30%;width:60%;height:120%;
+    background:radial-gradient(circle,rgba(0,217,163,.10),transparent 70%);pointer-events:none}
+  .join-card .badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--mint);border:1px solid rgba(0,217,163,.35);padding:5px 11px;border-radius:999px;display:inline-block;margin-bottom:22px}
+  .join-price{display:flex;align-items:baseline;gap:8px}
+  .join-price .amt{font-size:58px;font-weight:500;color:var(--t-white);letter-spacing:-.03em;line-height:1}
+  .join-price .per{font-size:16px;color:var(--t-muted)}
+  .join-note{font-size:13px;color:var(--t-muted);margin-top:8px}
+  .join-list{list-style:none;margin:26px 0 28px;display:flex;flex-direction:column;gap:13px}
+  .join-list li{font-size:14.5px;color:var(--t-soft);display:flex;gap:11px;align-items:flex-start}
+  .join-list li svg{flex:none;margin-top:3px;color:var(--mint)}
+  .join-card .btn{width:100%;justify-content:center}
+
+  /* events */
+  .events{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .event{border:1px solid var(--hair);border-radius:16px;padding:28px;background:rgba(255,255,255,.015);transition:border-color .3s,transform .3s;display:flex;flex-direction:column}
+  .event:hover{border-color:var(--hair-strong);transform:translateY(-4px)}
+  .event .date{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--mint);margin-bottom:14px}
+  .event h3{font-size:19px;font-weight:500;line-height:1.3;margin-bottom:12px}
+  .event .det{font-size:13.5px;color:var(--t-muted);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .event .det .price{color:var(--t-soft)}
+  .event .btn{margin-top:auto;width:100%;justify-content:center}
+  .past{margin-top:28px;font-size:14px;color:var(--t-muted);text-align:center}
+
+  /* about */
+  .about-mission{max-width:60ch;font-size:18px;color:var(--t-soft)}
+  .team{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:46px}
+  .member{border:1px solid var(--hair);border-radius:18px;padding:34px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent)}
+  .member.lead{border-color:rgba(0,217,163,.32);background:linear-gradient(180deg,rgba(0,217,163,.06),transparent)}
+  .member .av{width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,var(--mint),#0a8e6c);display:grid;place-items:center;font-weight:600;color:#04221A;font-size:20px;margin-bottom:20px}
+  .member.lead .av{width:66px;height:66px;font-size:23px}
+  .member .role{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:6px}
+  .member h3{font-size:22px;font-weight:500;margin-bottom:12px}
+  .member.lead h3{font-size:26px}
+  .member p{font-size:14.5px;color:var(--t-muted)}
+  .o365-card{margin-top:46px;border:1px solid var(--hair);border-radius:18px;padding:36px;background:rgba(255,255,255,.015);display:flex;gap:30px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .o365-card .txt{max-width:60ch}
+  .o365-card h3{font-size:20px;font-weight:500;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .o365-card p{font-size:14.5px;color:var(--t-muted)}
+  .partner{margin-top:20px;border:1px dashed var(--hair-strong);border-radius:18px;padding:32px 36px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .partner h3{font-size:19px;font-weight:500;margin-bottom:6px}
+  .partner p{font-size:14px;color:var(--t-muted)}
+
+  /* footer */
+  footer{border-top:1px solid var(--hair);margin-top:40px;padding:72px 0 40px;background:rgba(255,255,255,.012)}
+  .foot-news{border:1px solid var(--hair-strong);border-radius:20px;padding:40px;background:var(--bg-2);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;margin-bottom:64px}
+  .foot-news h3{font-size:24px;font-weight:400}
+  .foot-news p{font-size:14.5px;color:var(--t-muted);margin-top:8px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;margin-bottom:54px}
+  .foot-brand .brand{margin-bottom:16px}
+  .foot-brand p{font-size:14px;color:var(--t-muted);max-width:34ch}
+  .foot-col h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--t-muted);margin-bottom:18px;font-weight:500}
+  .foot-col a{display:block;font-size:14.5px;color:var(--t-soft);margin-bottom:12px;transition:color .2s}
+  .foot-col a:hover{color:var(--mint)}
+  .foot-bottom{border-top:1px solid var(--hair);padding-top:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .foot-bottom .powered{font-size:13.5px;color:var(--t-muted)}
+  .socials{display:flex;gap:14px}
+  .socials a{width:38px;height:38px;border-radius:10px;border:1px solid var(--hair-strong);display:grid;place-items:center;color:var(--t-soft);transition:.2s}
+  .socials a:hover{border-color:var(--mint);color:var(--mint);transform:translateY(-2px)}
+  .copy{font-size:13px;color:var(--t-muted)}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .hero .eyebrow,.hero h1,.hero .sub,.hero-cta,.hero-meta{opacity:0;transform:translateY(20px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero h1{animation-delay:.08s}.hero .sub{animation-delay:.18s}.hero-cta{animation-delay:.26s}.hero-meta{animation-delay:.34s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+  /* responsive */
+  @media(max-width:880px){
+    .navlinks{display:none}
+    .menu-btn{display:block}
+    .navlinks.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:rgba(10,14,26,.97);border-bottom:1px solid var(--hair);padding:22px 28px;gap:18px;align-items:flex-start}
+    .pillars,.cards3,.events{grid-template-columns:1fr}
+    .assess{padding:36px}.assess .grid2{grid-template-columns:1fr;gap:32px}
+    .join{grid-template-columns:1fr;padding:40px 28px;gap:34px}
+    .team{grid-template-columns:1fr}
+    .foot-news{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:540px){.wrap{padding:0 20px}.foot-grid{grid-template-columns:1fr}.hero-cta .btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="brand">
+        <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="40" x2="40" y2="0"><stop offset="0" stop-color="#00D9A3"/><stop offset="1" stop-color="#7DF7D6"/></linearGradient></defs>
+          <path d="M7 27 L15 19 L22 24 L33 11" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+          <circle cx="7" cy="27" r="2.6" fill="url(#g)"/>
+          <circle cx="15" cy="19" r="3.4" fill="url(#g)"/>
+          <circle cx="22" cy="24" r="3" fill="url(#g)"/>
+          <circle cx="33" cy="11" r="4.4" fill="url(#g)"/>
+          <rect x="1.2" y="1.2" width="37.6" height="37.6" rx="10.5" stroke="#00D9A3" stroke-opacity=".22" stroke-width="1.3"/>
+        </svg>
+        The CloudOps Collective
+      </a>
+      <div class="navlinks" id="navlinks">
+        <a href="#knowledge">Knowledge Hub</a>
+        <a href="#events">Events</a>
+        <a href="#advantage">Membership</a>
+        <a href="#assessment">Assessment</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="nav-right">
+        <a href="#assessment" class="btn btn-mint btn-sm">Join Free</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">B2B · Cloud Operations Collective</span>
+    <h1>Where serious cloud operators <span class="accent">sharpen their edge.</span></h1>
+    <p class="sub">A global community for MSPs, IT leaders, and cloud practitioners building smarter cloud operations — across FinOps, SecOps, and CloudOps. Powered by Optimizer365.</p>
+    <div class="hero-cta">
+      <a href="#assessment" class="btn btn-mint">Get early access →</a>
+      <a href="#advantage" class="btn btn-ghost">See membership — $9/mo</a>
+    </div>
+    <div class="hero-meta">
+      <span><b>Vendor-neutral</b> · operators only</span>
+      <span><b>FinOps</b> · <b>SecOps</b> · <b>CloudOps</b></span>
+      <span><b>Global</b> · pricing in USD</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="wrap">
+    <div class="row">
+      <span class="label">Trusted by cloud operators worldwide</span>
+      <div class="logorow"><span class="logo-ph"></span><span class="logo-ph"></span><span class="logo-ph"></span><span class="logo-ph"></span></div>
+      <span class="powered">Powered by <span class="o365"><span class="dot"></span>Optimizer365</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="sec" id="pillars">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What you get</span>
+      <h2>Three ways the Collective makes you a better operator.</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <span class="tag">01 — Learn</span>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V6a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2"/><path d="M8 8h8M8 12h6"/></svg></div>
+        <h3>Learn</h3>
+        <p>Deep insights on FinOps, SecOps, and CloudOps from practitioners who've actually been there — no vendor fluff, no recycled content.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="tag">02 — Connect</span>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="11" r="2.5"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M14.5 20c0-2 1.3-3.5 3.5-3.5s3.5 1.5 3.5 3.5"/></svg></div>
+        <h3>Connect</h3>
+        <p>Join peer groups, events, and real discussions with operators who get it — people solving the same problems you are.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="tag">03 — Grow</span>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 L10 12 L14 15 L20 7"/><path d="M20 11V7h-4"/></svg></div>
+        <h3>Grow</h3>
+        <p>One simple membership gives you the tools, templates, and the room full of operators to scale your cloud practice faster.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSESSMENT -->
+<section class="sec" id="assessment" style="padding-top:30px">
+  <div class="wrap">
+    <div class="assess reveal">
+      <div class="grid2">
+        <div>
+          <span class="eyebrow">The Cloud Health Guide</span>
+          <h2 style="margin-top:16px">How healthy is your cloud?</h2>
+          <p class="lead">A focused 5-question guide to pressure-test your cloud environment across the three things that actually move the needle.</p>
+          <div class="chips">
+            <span class="chip"><b>›</b> Cost Optimization</span>
+            <span class="chip"><b>›</b> Security Posture</span>
+            <span class="chip"><b>›</b> Operational Efficiency</span>
+          </div>
+          <p class="o365-note">If your cost-optimization score is shaky, platforms like Optimizer365 can help cut your Microsoft 365 and Azure spend — we'll point you in the right direction.</p>
+        </div>
+        <div class="capture">
+          <span class="soon">◍ Launching soon</span>
+          <h3>Get the 5-Question Cloud Health Guide</h3>
+          <p>Be first to download it. Drop your email and we'll send it the moment it's ready — plus the occasional sharp insight, nothing else.</p>
+          <div class="field">
+            <input type="email" id="assessEmail" placeholder="you@company.com" aria-label="Email address" />
+            <button class="btn btn-mint" onclick="cap('assess')">Notify me</button>
+          </div>
+          <div class="success" id="assess-ok">✓ You're on the list. Talk soon.</div>
+          <p class="form-note">No spam. Unsubscribe anytime. Global community — pricing in USD.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KNOWLEDGE -->
+<section class="sec" id="knowledge">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Knowledge Hub</span>
+      <h2>Cloud intelligence that cuts through the noise.</h2>
+      <p>Practitioner-written analysis across FinOps, SecOps, CloudOps, and MSP growth. New drops, every week.</p>
+    </div>
+    <div class="cards3">
+      <article class="card reveal">
+        <div class="thumb"></div>
+        <div class="body">
+          <div class="meta"><span class="cat">FinOps</span><span>6 min read</span></div>
+          <h3>The 5 Azure cost leaks hiding in plain sight</h3>
+          <span class="read">Read article →</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="thumb"></div>
+        <div class="body">
+          <div class="meta"><span class="cat">Podcast</span><span>32 min</span></div>
+          <h3>Scaling an MSP past the $1M plateau</h3>
+          <span class="read">Listen →</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="thumb"></div>
+        <div class="body">
+          <div class="meta"><span class="cat">SecOps</span><span>9 min watch</span></div>
+          <h3>Zero-trust for M365 without the chaos</h3>
+          <span class="read">Watch →</span>
+        </div>
+      </article>
+    </div>
+    <p style="margin-top:28px;font-size:14px;color:var(--t-muted)">Templates: free basics for everyone, full library for members. <span style="color:var(--mint)">Browse the hub →</span></p>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="sec" id="advantage">
+  <div class="wrap">
+    <div class="join reveal">
+      <div>
+        <span class="eyebrow">Membership</span>
+        <h2>One membership. No tiers, no upsells.</h2>
+        <p class="join-sub">Premium tooling, benchmarking, and cost optimization live inside Optimizer365. The Collective stays deliberately simple — one low price to be in the room with serious operators.</p>
+        <p class="o365-line">Need to actually cut your Microsoft 365 and Azure spend? That's what Optimizer365 is for — we'll point members straight to it.</p>
+      </div>
+      <div class="join-card">
+        <span class="badge">◍ Founding member</span>
+        <div class="join-price"><span class="amt">$9</span><span class="per">/ month</span></div>
+        <p class="join-note">One flat price. Cancel anytime. Pricing in USD.</p>
+        <ul class="join-list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>Full community &amp; peer discussions</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>Weekly cloud intelligence newsletter</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>All events + member-only recordings</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>Template &amp; resource library</li>
+        </ul>
+        <a href="#assessment" class="btn btn-mint">Join the Collective →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="sec" id="events">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Events</span>
+      <h2>Where cloud operators meet, learn, and level up.</h2>
+    </div>
+    <div class="events">
+      <div class="event reveal">
+        <div class="date">▦ Coming soon</div>
+        <h3>FinOps Roundtable: cutting Azure spend in 2026</h3>
+        <div class="det"><span>Virtual</span><span class="price">Free</span></div>
+        <a href="#assessment" class="btn btn-ghost btn-sm">RSVP</a>
+      </div>
+      <div class="event reveal">
+        <div class="date">▦ Coming soon</div>
+        <h3>SecOps for MSPs: practical zero-trust</h3>
+        <div class="det"><span>Virtual</span><span class="price">Free</span></div>
+        <a href="#assessment" class="btn btn-ghost btn-sm">RSVP</a>
+      </div>
+      <div class="event reveal">
+        <div class="date">▦ Coming soon</div>
+        <h3>The CloudOps Collective — community kickoff</h3>
+        <div class="det"><span>Virtual</span><span class="price">Free</span></div>
+        <a href="#assessment" class="btn btn-ghost btn-sm">RSVP</a>
+      </div>
+    </div>
+    <p class="past">Members get access to all event recordings and materials.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">About</span>
+      <h2>Built by operators. For operators.</h2>
+    </div>
+    <p class="about-mission reveal">The CloudOps Collective exists to make cloud operators better at what they do. We bring together MSPs, IT leaders, and cloud practitioners to share real knowledge, build real connections, and grow real businesses. No vendor fluff. No recycled content. Just operators helping operators.</p>
+
+    <div class="team">
+      <div class="member lead reveal">
+        <div class="av">NT</div>
+        <div class="role">Co-Founder</div>
+        <h3>Nandan Thakar</h3>
+        <p>Founder of Optimizer365. Two decades in cloud infrastructure, security, and cost optimization — the technical architect and strategic mind behind TCC.</p>
+      </div>
+      <div class="member reveal">
+        <div class="av">PJ</div>
+        <div class="role">Co-Founder</div>
+        <h3>Priyanshu Jain</h3>
+        <p>Full-time operator running TCC day-to-day — marketing, community, events, and partnerships. Background in B2B multi-brand marketing with founder experience scaling ventures.</p>
+      </div>
+    </div>
+
+    <div class="o365-card reveal">
+      <div class="txt">
+        <h3><span class="o365"><span class="dot"></span></span> Powered by Optimizer365</h3>
+        <p>The CloudOps Collective is powered by Optimizer365, a leading Microsoft 365 and Azure cost optimization platform. Optimizer365 provides the technical foundation and industry expertise that makes this community possible.</p>
+      </div>
+      <a href="#assessment" class="btn btn-ghost btn-sm">Learn about Optimizer365</a>
+    </div>
+
+    <div class="partner reveal">
+      <div>
+        <h3>Partner with us</h3>
+        <p>Want to reach cloud operators worldwide? We offer sponsorship packages for vendors, tool providers, and service companies in the cloud ecosystem.</p>
+      </div>
+      <a href="#assessment" class="btn btn-mint btn-sm">Explore sponsorship</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-news reveal">
+      <div>
+        <h3>Weekly cloud intelligence.</h3>
+        <p>The sharpest FinOps, SecOps & CloudOps insights — in your inbox. No spam. Free.</p>
+      </div>
+      <div>
+        <div class="field">
+          <input type="email" id="newsEmail" placeholder="you@company.com" aria-label="Email address" />
+          <button class="btn btn-mint" onclick="cap('news')">Subscribe</button>
+        </div>
+        <div class="success" id="news-ok">✓ Subscribed. Welcome to the Collective.</div>
+      </div>
+    </div>
+
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><linearGradient id="gf" x1="0" y1="40" x2="40" y2="0"><stop offset="0" stop-color="#00D9A3"/><stop offset="1" stop-color="#7DF7D6"/></linearGradient></defs>
+            <path d="M7 27 L15 19 L22 24 L33 11" stroke="url(#gf)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+            <circle cx="7" cy="27" r="2.6" fill="url(#gf)"/><circle cx="15" cy="19" r="3.4" fill="url(#gf)"/><circle cx="22" cy="24" r="3" fill="url(#gf)"/><circle cx="33" cy="11" r="4.4" fill="url(#gf)"/>
+            <rect x="1.2" y="1.2" width="37.6" height="37.6" rx="10.5" stroke="#00D9A3" stroke-opacity=".22" stroke-width="1.3"/>
+          </svg>
+          The CloudOps Collective
+        </a>
+        <p>A global B2B community for cloud operations professionals. Vendor-neutral. Operators only.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#knowledge">Knowledge Hub</a>
+        <a href="#events">Events</a>
+        <a href="#advantage">Membership</a>
+        <a href="#assessment">Assessment</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="foot-col">
+        <h4>Connect</h4>
+        <a href="#assessment">Join Free</a>
+        <a href="#advantage">Membership — $9/mo</a>
+        <a href="#about">Partner with us</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span class="powered">The CloudOps Collective is powered by <span class="o365"><span class="dot"></span>Optimizer365</span></span>
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8h4V24h-4V8zM8 8h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.1V24h-4v-7c0-1.67-.03-3.8-2.32-3.8-2.32 0-2.68 1.8-2.68 3.68V24H8V8z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.5a3 3 0 0 0-2.1-2.1C19.5 4 12 4 12 4s-7.5 0-9.4.4A3 3 0 0 0 .5 6.5 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.5 3 3 0 0 0 2.1 2.1C4.5 20 12 20 12 20s7.5 0 9.4-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.5zM9.6 15.5v-7l6.2 3.5-6.2 3.5z"/></svg></a>
+      </div>
+      <span class="copy">© 2026 The CloudOps Collective. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // sticky header border
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10));
+  // mobile menu
+  const mb=document.getElementById('menuBtn'),nl=document.getElementById('navlinks');
+  mb.addEventListener('click',()=>nl.classList.toggle('open'));
+  nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
+  // scroll reveal
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // email capture (front-end only — wire to a real email service on deploy)
+  function cap(which){
+    const map={assess:'assessEmail',news:'newsEmail'};
+    const input=document.getElementById(map[which]);
+    const ok=document.getElementById(which+'-ok');
+    if(!input.value.includes('@')){input.focus();input.style.borderColor='#FF6B47';return;}
+    input.style.display='none';input.nextElementSibling.style.display='none';
+    ok.style.display='flex';
+  }
+</script>
+</body>
+</html>
